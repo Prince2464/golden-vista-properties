@@ -4,6 +4,14 @@ import { BrowserRouter, Routes, Route, Link, useParams, useSearchParams } from '
 import axios from 'axios';
 import './styles.css';
 
+// Backend API URL
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
+// Apply the URL to all Axios requests
+axios.defaults.baseURL = API_BASE_URL;
+
+import './styles.css';
+
 type Project = { id: number; name: string; category: string; location: string; mapUrl: string | null; price: number; size: number;
   bedrooms: number | null; description: string; amenities: string; images: string[]; priceNegotiable: boolean };
 const CATS: Record<string, string> = { LAND: 'Land Plots', VILLA: 'Villas', FLAT: 'Flats & Apartments', COMMERCIAL: 'Commercial Properties' };
