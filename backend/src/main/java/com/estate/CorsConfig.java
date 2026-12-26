@@ -17,18 +17,31 @@ public class CorsConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
+        // Allow production frontend domains
         config.setAllowedOrigins(List.of(
-                "https://golden-vista-properties.up.railway.app"
+                "https://golden-vista-properties.com",
+                "https://www.golden-vista-properties.com",
+                "https://artistic-achievement.up.railway.app"
         ));
 
+        // Allow required HTTP methods
         config.setAllowedMethods(List.of(
-                "GET", "POST", "PUT", "DELETE", "OPTIONS"
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
         ));
 
+        // Allow all request headers
         config.setAllowedHeaders(List.of("*"));
 
+        // Keep credentials disabled unless cookie-based
+        // or browser-managed credential requests are required
         config.setAllowCredentials(false);
 
+        // Apply CORS configuration to all API endpoints
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
